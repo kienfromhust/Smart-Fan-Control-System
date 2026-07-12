@@ -1,0 +1,61 @@
+OIL_VERSION = "2.5" : "test" ;
+
+CPU test {    
+  OS config {
+    STATUS = STANDARD;
+    BUILD = TRUE {
+      TRAMPOLINE_BASE_PATH = "../../../.."; 
+      APP_NAME = "Node2_PureAlarm";
+      APP_SRC = "node2.cpp";
+      APP_SRC = "mcp2515.cpp";
+
+      LIBRARY = spi;
+      LIBRARY = serial;
+      CPPCOMPILER = "avr-g++";
+      COMPILER = "avr-gcc";
+      LINKER = "avr-gcc";
+      ASSEMBLER = "avr-gcc";
+      COPIER = "avr-objcopy";
+      SYSTEM = PYTHON;
+    };
+    SYSTEM_CALL = TRUE;
+  };
+
+  APPMODE stdAppmode {};
+
+  // --- TASK 1: NHẬN CAN 
+  ALARM Al_Receive {
+    COUNTER = SystemCounter;
+    ACTION = ACTIVATETASK { TASK = Task_Receive; };
+    AUTOSTART = TRUE { ALARMTIME = 50; CYCLETIME = 50; APPMODE = stdAppmode; };
+  };
+  TASK Task_Receive { 
+    PRIORITY = 20; // ưu tiên số 1
+    STACKSIZE = 256;
+    ACTIVATION = 1; SCHEDULE = FULL; AUTOSTART = FALSE; 
+  };
+
+  // --- TASK 2: ĐIỀU KHIỂN MOTOR 
+  ALARM Al_Ctrl {
+    COUNTER = SystemCounter;
+    ACTION = ACTIVATETASK { TASK = Task_Ctrl; };
+    AUTOSTART = TRUE { ALARMTIME = 100; CYCLETIME = 100; APPMODE = stdAppmode; };
+  };
+  TASK Task_Ctrl { 
+    PRIORITY = 10; // ưu tiên số 2
+    STACKSIZE = 256;
+    ACTIVATION = 1; SCHEDULE = FULL; AUTOSTART = FALSE; 
+  };
+
+  // --- TASK 3: GỬI CAN 
+  ALARM Al_Send {
+    COUNTER = SystemCounter;
+    ACTION = ACTIVATETASK { TASK = Task_Send; };
+    AUTOSTART = TRUE { ALARMTIME = 50; CYCLETIME = 50; APPMODE = stdAppmode; };
+  };
+  TASK Task_Send { 
+    PRIORITY = 5; // ưu tiên số 3
+    STACKSIZE = 256;
+    ACTIVATION = 1; SCHEDULE = FULL; AUTOSTART = FALSE; 
+  };
+};

@@ -1,0 +1,42 @@
+Sơ đồ nối dây
+
+Node 1
+arduino 1 nguồn 5V từ laptop
+
+biến trở - arduino 1:
+	VCC - 5V
+	GND - GND
+	OUT - A0
+
+mcp2515 - arduino 1:
+	VCC - 5V
+	GND -GND
+	SCK - 13
+	SI - 11, SO - 12
+	CS - 10
+
+Node 1 - Node 2 qua CANH + CANL
+
+Node 2
+arduino 2 nguồn 5V từ laptop
+
+biến trở - arduino 2:
+	VCC - 5V
+	GND - GND
+	OUT - A0
+
+mcp2515 - arduino 2:
+	VCC - 5V
+	GND -GND
+	SCK - 13
+	SI - 11, SO - 12
+	CS - 10
+
+L298n - Motor: OUT1 + OUT2
+
+L298n - nguồn: 12V + GND
+
+L298n - arduino 2:
+	ENA - 9
+	IN1 - 5
+	IN2 - 6

@@ -1,0 +1,61 @@
+OIL_VERSION = "2.5" : "test" ;
+
+CPU test {    
+  OS config {
+    STATUS = STANDARD;
+    BUILD = TRUE {
+      TRAMPOLINE_BASE_PATH = "../../../.."; 
+      APP_NAME = "Node1_PureAlarm";
+      APP_SRC = "node1.cpp";
+      APP_SRC = "mcp2515.cpp";
+
+      LIBRARY = serial;
+      LIBRARY = spi;
+      CPPCOMPILER = "avr-g++";
+      COMPILER = "avr-gcc";
+      LINKER = "avr-gcc";
+      ASSEMBLER = "avr-gcc";
+      COPIER = "avr-objcopy";
+      SYSTEM = PYTHON;
+    };
+    SYSTEM_CALL = TRUE;
+  };
+
+  APPMODE stdAppmode {};
+  
+  // --- TASK 1: ĐỌC BIẾN TRỞ 
+  ALARM Al_ReadPot {
+    COUNTER = SystemCounter;
+    ACTION = ACTIVATETASK { TASK = Task_ReadPot; };
+    AUTOSTART = TRUE { ALARMTIME = 100; CYCLETIME = 100; APPMODE = stdAppmode; };
+  };
+  TASK Task_ReadPot { 
+    PRIORITY = 20; // ưu tiên số 1
+    STACKSIZE = 128;
+    ACTIVATION = 1; SCHEDULE = FULL; AUTOSTART = FALSE; 
+  };
+
+  // --- TASK 2: GIAO TIẾP CAN (Gửi + Nhận) 
+  ALARM Al_CAN {
+    COUNTER = SystemCounter;
+    ACTION = ACTIVATETASK { TASK = Task_CAN; };
+    AUTOSTART = TRUE { ALARMTIME = 50; CYCLETIME = 50; APPMODE = stdAppmode; };
+  };
+  TASK Task_CAN { 
+    PRIORITY = 10; // ưu tiên số 2
+    STACKSIZE = 256; 
+    ACTIVATION = 1; SCHEDULE = FULL; AUTOSTART = FALSE; 
+  };
+
+  // --- TASK 3: HIỂN THỊ SERIAL 
+  ALARM Al_Serial {
+    COUNTER = SystemCounter;
+    ACTION = ACTIVATETASK { TASK = Task_Serial; };
+    AUTOSTART = TRUE { ALARMTIME = 200; CYCLETIME = 200; APPMODE = stdAppmode; };
+  };
+  TASK Task_Serial { 
+    PRIORITY = 5; // ưu tiên số 3
+    STACKSIZE = 256;
+    ACTIVATION = 1; SCHEDULE = FULL; AUTOSTART = FALSE; 
+  };
+};
